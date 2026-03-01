@@ -1,0 +1,39 @@
+<div class="d-flex align-items-center justify-content-between mb-3">
+  <h1 class="page-title m-0">Bills</h1>
+  <span class="badge text-bg-secondary">{{ bills.length || 0 }} items</span>
+</div>
+
+@if (loading) {
+  <div class="alert alert-info">Loading bills...</div>
+} @else if (error) {
+  <div class="alert alert-danger"><pre class="m-0">{{ error }}</pre></div>
+} @else {
+  <div class="card shadow-sm">
+    <div class="card-body p-0">
+      <table class="table table-striped table-hover table-bordered m-0">
+        <thead class="table-light">
+          <tr>
+            <th style="width: 90px;">ID</th>
+            <th>Date</th>
+            <th style="width: 140px;">Customer</th>
+            <th style="width: 140px;"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (b of bills; track b.id) {
+            <tr>
+              <td class="fw-semibold">{{ b.id }}</td>
+              <td>{{ b.billingDate | date:'medium' }}</td>
+              <td><span class="badge text-bg-secondary">#{{ b.customerId }}</span></td>
+              <td class="text-end">
+                <a class="btn btn-sm btn-primary" [routerLink]="['/bills', b.id]">
+                  Details
+                </a>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+}

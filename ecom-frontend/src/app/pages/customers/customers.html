@@ -1,0 +1,33 @@
+<div class="d-flex align-items-center justify-content-between mb-3">
+  <h1 class="page-title m-0">Customers</h1>
+  <span class="badge text-bg-secondary">{{ customers.length || 0 }} items</span>
+</div>
+
+@if (loading) {
+  <div class="alert alert-info">Loading customers...</div>
+} @else if (error) {
+  <div class="alert alert-danger"><pre class="m-0">{{ error }}</pre></div>
+} @else {
+  <div class="card shadow-sm">
+    <div class="card-body p-0">
+      <table class="table table-striped table-hover table-bordered m-0">
+        <thead class="table-light">
+          <tr>
+            <th style="width: 90px;">ID</th>
+            <th>Name</th>
+            <th>Email</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (c of customers; track c.id) {
+            <tr>
+              <td class="fw-semibold">{{ c.id }}</td>
+              <td>{{ c.name }}</td>
+              <td>{{ c.email }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+}
